@@ -18,12 +18,12 @@ Run [codex-companion.mjs](../../scripts/codex-companion.mjs) (default path: `~/.
 node ~/.gemini/config/plugins/codex/scripts/codex-companion.mjs adversarial-review --cwd <workspace> [flags] -- '<optional focus text>'
 ```
 
-Supported flags (forward only what the user selected):
+Forward the controls chosen by the user or the accepted workflow. Explicit user choices take priority.
 - `--base <ref>`: compare current branch against `<ref>` (e.g., `main`).
 - `--scope auto|working-tree|branch`: override auto target detection (staged-only/unstaged-only scopes are unsupported).
 - `--model <model|spark>`: select model (`spark` maps to `gpt-5.3-codex-spark`).
-- `--effort <none|minimal|low|medium|high|xhigh|max|ultra>`: select reasoning effort (validated by runtime against model capabilities).
-- `--wait` (default) or `--background`: wait by default; forward `--background` only when requested.
+- `--effort <none|minimal|low|medium|high|xhigh|max|ultra|persistent>`: select reasoning effort (validated by runtime against model capabilities).
+- Wait by default. Use `--background` when explicitly requested or when the accepted workflow calls for parallel cross-review. Respect explicit `--wait`.
 - `--timeout-ms <ms>`: override the default 9-minute observer timeout.
 - Optional trailing focus text after `--` (omit `--` and text if no extra focus was given).
 
@@ -38,3 +38,5 @@ Supported flags (forward only what the user selected):
 
 - Return companion stdout unchanged and preserve actionable stderr on failure.
 - A background launch report is not a completed review; use `codex-await <job-id>` when the workflow needs the findings.
+
+Only a completed review with an `approve` verdict clears the reviewed scope. Relay `needs-attention` findings and `inconclusive` evidence gaps separately. Failed or invalid output leaves the review incomplete.

@@ -15,7 +15,11 @@ All execution commands (`task`, `review`, `adversarial-review`) persist a queued
 - Attaching observers (`await`) replay at most 20 earlier progress lines. Foreground commands and `await` default to a 9-minute observer bound (`540000ms`), exiting with code `124` while the detached worker keeps running.
 - `status` computes live command elapsed time (`Current: Running command: ... (running Xm Ys)`) from progress log timestamps so interim events do not hide a long-running command.
 - Cancellation targets the recorded turn first (`turn/interrupt`), then verifies process start identity before terminating owned process groups. Unverified or surviving processes are reported explicitly as `terminationUnconfirmed`. Cancellation preserves logs and partial output and does not revert edits.
-- Persistent tasks automatically retry explicit capacity/server-overloaded failures up to twice (5s and 15s backoff) on the same thread while preserving requested model, effort, and sandbox policy.
+Tasks retry explicit capacity errors at most twice after 5 and 15 seconds on the same thread, preserving effective settings. A rejected `turn/start` without turn activity retries the exact pending input. After acceptance, retries send a continuation so completed actions are not repeated. A rejection after observed turn activity, disconnect or timeout does not trigger automatic replay.
+
+## Adversarial review outcomes
+
+Check the terminal job status before interpreting `reviewOutcome`. A completed review can report `approve`, `needs-attention` with concrete findings, or `inconclusive` with a missing verification step. Only `approve` clears the target. Invalid JSON, malformed findings and inconsistent verdicts fail the job with `invalid-output` and retain the raw response. A failed model turn reports `unavailable`. Dispatch and transport failures may end before a review payload exists. Native review keeps its own output format.
 
 ## Permission Tiers
 

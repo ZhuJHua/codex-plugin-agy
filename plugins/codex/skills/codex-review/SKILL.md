@@ -18,11 +18,11 @@ Run [codex-companion.mjs](../../scripts/codex-companion.mjs) (default path: `~/.
 node ~/.gemini/config/plugins/codex/scripts/codex-companion.mjs review --cwd <workspace> [flags]
 ```
 
-Supported flags (forward only what the user selected):
+Forward the controls chosen by the user or the accepted workflow. Explicit user choices take priority.
 - `--base <ref>`: review branch changes against `<ref>` (e.g., `main`).
 - `--scope auto|working-tree|branch`: override auto target detection.
 - `--model <model|spark>`: select model (`spark` maps to `gpt-5.3-codex-spark`).
-- `--wait` (default) or `--background`: wait by default; forward `--background` only when requested so Antigravity can continue independent work immediately.
+- Wait by default. Use `--background` when explicitly requested or when the accepted workflow calls for parallel cross-review. Respect explicit `--wait`.
 - `--timeout-ms <ms>`: override the default 9-minute observer timeout.
 
 > **Unsupported by native review:** Custom focus text, staged-only/unstaged-only scopes, and `--effort` are rejected by native review. Direct the user to `codex-adversarial-review` when custom focus or `--effort` is required.

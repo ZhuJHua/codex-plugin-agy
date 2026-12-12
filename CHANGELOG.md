@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.6
+
+- Tailor fresh GPT-6.3 Astra tasks to verify outcomes and report only relevant details. Resumed tasks still send just the follow-up.
+- Accept `--effort persistent` for tasks and adversarial reviews on supported models. Existing model and effort defaults are unchanged.
+
 ## 1.1.5
 
 - Initial Antigravity release ported from [ZhuJHua/codex-plugin-cc](https://github.com/ZhuJHua/codex-plugin-cc) v1.1.5.

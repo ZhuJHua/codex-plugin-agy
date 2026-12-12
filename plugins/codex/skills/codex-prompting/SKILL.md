@@ -18,4 +18,4 @@ Use plain language; no mandatory XML blocks or repeated generic instructions. Do
 
 For a resumed task, send only the new instruction and changed constraints; rely on the existing thread for prior context. Leave model, effort, and execution controls to `codex-rescue`. Do not change the selected model to fit these instructions.
 
-Read [request examples](references/codex-prompt-recipes.md) only when a request needs shaping. The runtime supplies the initial handoff contract (including GPT-6 / GPT-6.1 / GPT-6.2 family tailoring) and the review commands supply their own review contracts; do not paste those contracts into every request.
+Read [request examples](references/codex-prompt-recipes.md) only when a request needs shaping. The runtime supplies the initial handoff contract based on the resolved model and the review commands supply their own review contracts; do not paste those contracts into every request.

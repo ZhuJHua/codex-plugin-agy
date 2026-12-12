@@ -22,7 +22,7 @@ Supported flags (forward only what the user selected):
 - `--base <ref>`: compare current branch against `<ref>` (e.g., `main`).
 - `--scope auto|working-tree|branch`: override auto target detection (staged-only/unstaged-only scopes are unsupported).
 - `--model <model|spark>`: select model (`spark` maps to `gpt-5.3-codex-spark`).
-- `--effort <none|minimal|low|medium|high|xhigh|max|ultra>`: select reasoning effort (validated by runtime against model capabilities).
+- `--effort <none|minimal|low|medium|high|xhigh|max|ultra|persistent>`: select reasoning effort (validated by runtime against model capabilities).
 - `--wait` (default) or `--background`: wait by default; forward `--background` only when requested.
 - `--timeout-ms <ms>`: override the default 9-minute observer timeout.
 - Optional trailing focus text after `--` (omit `--` and text if no extra focus was given).

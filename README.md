@@ -11,13 +11,14 @@ Ported from [ZhuJHua/codex-plugin-cc](https://github.com/ZhuJHua/codex-plugin-cc
 - **Background Job Control**: `codex-status`, `codex-await`, `codex-result`, `codex-cancel`, and `codex-setup`.
 - **Optional Stop-Time Review Gate**: Antigravity `Stop` hook that reviews attributable edits from the last turn before ending the loop.
 
-## Key Engineering Highlights (v1.1.5)
+## Highlights
 
 - **Private detached worker per job**: Each review or task runs in its own detached Node worker owning a private `codex app-server` over stdio (no shared broker daemon).
 - **Atomic job lifecycle & safe cross-tool coordination**: Atomic JSON state writes, process-locked transactions, cross-workspace job lookup by exact ID, and shared `/tmp/codex-companion/` workspace/thread leases (safely coordinating even if you use both Antigravity and Claude Code on the same repository).
 - **Bounded observers**: Attaching observers replay at most 20 progress lines; foreground runs and `await` default to a 9-minute observer limit (exit code `124` without cancelling the detached worker).
 - **Live running command elapsed time**: `codex-status` displays `Current: Running command: ... (running Xm Ys)` derived from log timestamps.
-- **GPT-6 model-family prompt tailoring**: Dynamically tailors fresh task guidance for OpenAI `gpt-6` / `gpt-6.1` and `gpt-6.2` families after Codex resolves the model; maps `spark` to `gpt-5.3-codex-spark`.
+- **Model-tailored prompts**: Fresh tasks use the resolved OpenAI model to select guidance for GPT-6, GPT-6.1, GPT-6.2 or GPT-6.3 Astra. The `spark` alias maps to `gpt-5.3-codex-spark`.
+- For long-running tasks and adversarial reviews, select `--effort persistent` when your Codex model supports [Persistent mode](https://learn.chatgpt.com/docs/long-running-work?surface=cli). Omit the flag to keep your configured effort. Native review does not accept `--effort`.
 - **Strict sandbox tiers**:
   - Default (`read-only`) for diagnosis, planning, research, and reviews
   - `--write` (`workspace-write`) for authorized implementation

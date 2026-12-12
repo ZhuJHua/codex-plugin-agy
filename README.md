@@ -19,6 +19,7 @@ Ported from [ZhuJHua/codex-plugin-cc](https://github.com/ZhuJHua/codex-plugin-cc
 - **Live running command elapsed time**: `codex-status` displays `Current: Running command: ... (running Xm Ys)` derived from log timestamps.
 - **Model-tailored prompts**: Fresh tasks use the resolved OpenAI model to select guidance for GPT-6, GPT-6.1, GPT-6.2 or GPT-6.3 Astra. The `spark` alias maps to `gpt-5.3-codex-spark`.
 - For long-running tasks and adversarial reviews, select `--effort persistent` when your Codex model supports [Persistent mode](https://learn.chatgpt.com/docs/long-running-work?surface=cli). Omit the flag to keep your configured effort. Native review does not accept `--effort`.
+- For an agreed parallel cross-review, start the Codex review with `--background`, inspect the same stable changes independently, then await the job before editing. An `inconclusive` verdict indicates missing evidence. Invalid review output fails the job. See [review outcomes](docs/reliability.md#adversarial-review-outcomes).
 - **Strict sandbox tiers**:
   - Default (`read-only`) for diagnosis, planning, research, and reviews
   - `--write` (`workspace-write`) for authorized implementation
